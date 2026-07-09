@@ -201,7 +201,9 @@ def main() -> None:
     parser.add_argument("--effort", choices=["S", "M", "L", "XL"], help="Effort level")
     parser.add_argument("--problem", help="Problem / Motivation (extreme summary)")
     parser.add_argument("--non-goals", help="What is explicitly excluded")
-    parser.add_argument("--affected-areas", help="Modules, files, or components impacted")
+    parser.add_argument(
+        "--affected-areas", help="Modules, files, or components impacted"
+    )
     parser.add_argument(
         "--direction",
         help=(

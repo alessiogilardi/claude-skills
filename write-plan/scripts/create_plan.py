@@ -289,7 +289,9 @@ def _build_filename(today: str, slug: str, step: int | None) -> str:
 
 def main() -> None:
     """Entry point: parse args, create plan file."""
-    parser = argparse.ArgumentParser(description="Create a new plan file in docs/plans/")
+    parser = argparse.ArgumentParser(
+        description="Create a new plan file in docs/plans/"
+    )
     parser.add_argument(
         "slug",
         help="Plan slug (kebab-case, e.g. 'add-auth-middleware')",
@@ -388,7 +390,9 @@ def main() -> None:
         print(f"Card consumed (deleted): {card_path}")
 
     active_count, archived_count = regenerate_index(plans_dir)
-    print(f"Index regenerated: docs/plans/_index.md ({active_count} active, {archived_count} archived)")
+    print(
+        f"Index regenerated: docs/plans/_index.md ({active_count} active, {archived_count} archived)"
+    )
 
 
 if __name__ == "__main__":

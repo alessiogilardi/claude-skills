@@ -72,7 +72,9 @@ def _get_sections(text: str) -> list[tuple[str, int]]:
     return sections
 
 
-def _section_body(text: str, section_title: str, sections: list[tuple[str, int]]) -> str:
+def _section_body(
+    text: str, section_title: str, sections: list[tuple[str, int]]
+) -> str:
     """Return the body text of *section_title* (content between its header and the next)."""
     try:
         idx = next(i for i, (t, _) in enumerate(sections) if t == section_title)
@@ -97,8 +99,7 @@ def _check_filename(filepath: Path) -> list[str]:
     match = FILENAME_RE.match(fname)
     if not match:
         errors.append(
-            f"Invalid filename: '{fname}'. "
-            f"Expected format: YYYY-MM-DD--<slug>.md"
+            f"Invalid filename: '{fname}'. Expected format: YYYY-MM-DD--<slug>.md"
         )
     else:
         slug = match.group(4)
@@ -148,9 +149,7 @@ def _check_frontmatter(text: str) -> list[str]:
     return errors
 
 
-def _check_required_sections(
-    text: str, sections: list[tuple[str, int]]
-) -> list[str]:
+def _check_required_sections(text: str, sections: list[tuple[str, int]]) -> list[str]:
     """Verify every required section is present and non-empty.
 
     Args:
@@ -194,9 +193,7 @@ def _check_dod_last(sections: list[tuple[str, int]]) -> list[str]:
     return []
 
 
-def _check_fixed_block(
-    text: str, sections: list[tuple[str, int]]
-) -> list[str]:
+def _check_fixed_block(text: str, sections: list[tuple[str, int]]) -> list[str]:
     """Verify the fixed DoD block is present.
 
     Args:
@@ -214,9 +211,7 @@ def _check_fixed_block(
     return errors
 
 
-def _check_dod_not_fenced(
-    text: str, sections: list[tuple[str, int]]
-) -> list[str]:
+def _check_dod_not_fenced(text: str, sections: list[tuple[str, int]]) -> list[str]:
     """Fail if any code fence appears inside the Definition of Done section body.
 
     Args:
@@ -237,7 +232,9 @@ def _check_dod_not_fenced(
 
 def main() -> None:
     """Entry point: parse args, validate a plan file."""
-    parser = argparse.ArgumentParser(description="Validate the structure of a plan file")
+    parser = argparse.ArgumentParser(
+        description="Validate the structure of a plan file"
+    )
     parser.add_argument("plan_file", help="Path to the .md file to validate")
     args = parser.parse_args()
 

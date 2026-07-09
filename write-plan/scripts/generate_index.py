@@ -94,12 +94,14 @@ def _replace_section(text: str, *, begin: str, end: str, replacement: str) -> st
         return before + "\n\n" + replacement + "\n\n" + after
 
     # No valid marker pair found — append as a new section at end of text.
-    return text.rstrip("\n") + "\n\n" + begin + "\n\n" + replacement + "\n\n" + end + "\n"
+    return (
+        text.rstrip("\n") + "\n\n" + begin + "\n\n" + replacement + "\n\n" + end + "\n"
+    )
 
 
-def _scan_plans(plans_dir: Path) -> tuple[
-    list[tuple[str, str, str]], list[tuple[str, str, str]]
-]:
+def _scan_plans(
+    plans_dir: Path,
+) -> tuple[list[tuple[str, str, str]], list[tuple[str, str, str]]]:
     """Scan *plans_dir* and return (active, archived) plan entries.
 
     Each entry is ``(rel_path, title, status)`` where *rel_path* is the
@@ -145,13 +147,11 @@ def _ensure_markers_exist(text: str) -> str:
         return text
     if not has_active:
         text = text.rstrip("\n") + (
-            f"\n\n## Active plans\n\n{MARKER_ACTIVE_BEGIN}\n"
-            f"{MARKER_ACTIVE_END}\n"
+            f"\n\n## Active plans\n\n{MARKER_ACTIVE_BEGIN}\n{MARKER_ACTIVE_END}\n"
         )
     if not has_archived:
         text = text.rstrip("\n") + (
-            f"\n\n## Archived plans\n\n{MARKER_ARCHIVED_BEGIN}\n"
-            f"{MARKER_ARCHIVED_END}\n"
+            f"\n\n## Archived plans\n\n{MARKER_ARCHIVED_BEGIN}\n{MARKER_ARCHIVED_END}\n"
         )
     return text
 
