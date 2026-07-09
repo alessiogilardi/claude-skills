@@ -14,7 +14,17 @@
       "PowerShell(& \"C:\\\\Users\\\\alessio.gilardi\\\\PycharmProjects\\\\Personal\\\\claude-skills\\\\skills.ps1\" help status)",
       "Bash(rtk find *)",
       "Bash(rtk git *)",
-      "Bash(rtk read *)"
+      "Bash(rtk read *)",
+      "Bash(ruff --version)",
+      "PowerShell($ruff = Get-Command ruff -ErrorAction SilentlyContinue; $pyright = Get-Command pyright -ErrorAction SilentlyContinue; $uv = Get-Command uv -ErrorAction SilentlyContinue; \"ruff: $\\($ruff.Source\\)\"; \"pyright: $\\($pyright.Source\\)\"; \"uv: $\\($uv.Source\\)\")",
+      "Bash(uvx ruff *)",
+      "Bash(uvx pyright *)",
+      "Bash(uvx --from ruff ruff --version)",
+      "Bash(uv pip *)",
+      "Bash(uvx *)",
+      "Bash(gh api *)",
+      "Bash(uv tool *)",
+      "Bash(rtk pre-commit *)"
     ]
   }
 }
