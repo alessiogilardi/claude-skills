@@ -24,7 +24,15 @@
       "Bash(uvx *)",
       "Bash(gh api *)",
       "Bash(uv tool *)",
-      "Bash(rtk pre-commit *)"
+      "Bash(rtk pre-commit *)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\alessio.gilardi\\\\PycharmProjects\\\\Personal\\\\claude-skills\\\\commit-moji\")",
+      "Bash(git -C \"C:\\\\Users\\\\alessio.gilardi\\\\PycharmProjects\\\\Personal\\\\claude-skills\" mv commit/SKILL.md commit-moji/SKILL.md)",
+      "Bash(rmdir \"C:\\\\Users\\\\alessio.gilardi\\\\PycharmProjects\\\\Personal\\\\claude-skills\\\\commit\")",
+      "Bash(pwsh -NoProfile -Command \".\\\\skills.ps1 status\")",
+      "Bash(pwsh -NoProfile -Command \".\\\\skills.ps1 deploy -Skills commit-moji\")",
+      "Skill(commit-moji)",
+      "Bash(git check-ignore *)",
+      "Bash(echo \"exit: $?\")"
     ]
   }
 }
