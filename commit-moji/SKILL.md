@@ -111,3 +111,35 @@ Analyze the diff carefully and pick the **single most fitting emoji**:
 | 💡    | Adding or updating comments in code                |
 | 🏷️    | Adding or updating types / interfaces              |
 | 🌱    | Seed files or initial data                         |
+| 💥    | Breaking change                                    |
+
+## Version Bump Reference
+
+This mapping is informational only — it tells a human (or a separate release
+skill/tool) what SemVer bump a commit *would* justify. This skill never reads
+or writes a version file, never creates a git tag, and never acts on this
+table; it only picks the correct emoji per commit.
+
+| Emoji | SemVer bump | Notes                                                |
+|-------|-------------|-------------------------------------------------------|
+| 💥    | major       | Any breaking change, regardless of the accompanying emoji |
+| ✨    | minor       | New feature or capability                              |
+| 🐛    | patch       |                                                         |
+| 🚑️    | patch       |                                                         |
+| 🩹    | patch       |                                                         |
+| ⚡️    | patch       |                                                         |
+| 🔒️    | patch       |                                                         |
+| 📦    | patch       |                                                         |
+| 🔥    | patch       | major instead if it removes public API                |
+| ♻️    | none        | No behavior change by definition                       |
+| 🚚    | none        | major instead if it moves/renames a public path        |
+| 🏗️    | none        | Structural only; the bump comes from the behavior change it enables |
+| 🏷️    | none        | patch instead if it changes a public type signature     |
+| ⏪️    | —           | Mirrors the bump of whatever change is being reverted   |
+| 📝    | none        |                                                         |
+| ✅    | none        |                                                         |
+| 🔧    | none        |                                                         |
+| 💄    | none        |                                                         |
+| 💡    | none        |                                                         |
+| 🌱    | none        |                                                         |
+| 🎉    | none        | Typically pre-1.0.0, no released version to bump yet    |
