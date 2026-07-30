@@ -1,5 +1,5 @@
 ---
-name: commit
+name: commit-moji
 description: "Execute atomic commits — one logical change at a time, with gitmoji messages. Use when the user wants to commit, save changes, run git commit, or when completed work needs to be persisted to git history and the user's intent to commit is clear."
 argument-hint: "[scope] e.g. 'only staged files' or 'only files in src/auth/'"
 allowed-tools:
