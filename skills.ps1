@@ -8,7 +8,7 @@
 .EXAMPLE
     .\skills.ps1 deploy
 .EXAMPLE
-    .\skills.ps1 deploy -Skills commit,memory-architect -DryRun
+    .\skills.ps1 deploy -Skills commit-moji,memory-architect -DryRun
 .EXAMPLE
     .\skills.ps1 status -Dest C:\custom\skills
 #>
@@ -122,7 +122,7 @@ function Invoke-Help ([string] $Topic) {
             Write-Host ''
             Write-Host "  Examples"
             Write-Dim  "    .\$SCRIPT_NAME deploy"
-            Write-Dim  "    .\$SCRIPT_NAME deploy -Skills commit,memory-architect"
+            Write-Dim  "    .\$SCRIPT_NAME deploy -Skills commit-moji,memory-architect"
             Write-Dim  "    .\$SCRIPT_NAME deploy -Dest C:\my\skills"
             Write-Dim  "    .\$SCRIPT_NAME deploy -Skills clean-architecture -DryRun"
             Write-Host ''

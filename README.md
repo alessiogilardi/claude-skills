@@ -11,10 +11,10 @@ with the included [`skills.ps1`](#skillsps1) CLI.
 
 ## Skills
 
-### `commit`
+### `commit-moji`
 
 Enforces atomic, well-scoped git commits.
-Trigger: `/commit`
+Trigger: `/commit-moji`
 
 Groups modified files by logical responsibility (not by folder), stages each
 group independently, and writes a Gitmoji commit message in imperative mood.
@@ -85,7 +85,7 @@ untouched.
 ### Deploy specific skills
 
 ```powershell
-.\skills.ps1 deploy -Skills commit,memory-architect
+.\skills.ps1 deploy -Skills commit-moji,memory-architect
 ```
 
 ### Deploy to a custom location

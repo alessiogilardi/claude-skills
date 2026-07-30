@@ -17,7 +17,7 @@ All management goes through `skills.ps1` (PowerShell 7+, uses `robocopy` for syn
 .\skills.ps1 list                                  # list skills available in this repo
 .\skills.ps1 status                                # compare repo skills vs deployed target
 .\skills.ps1 deploy                                # sync all skills to ~/.claude/skills/
-.\skills.ps1 deploy -Skills commit,memory-architect # sync specific skills only
+.\skills.ps1 deploy -Skills commit-moji,memory-architect # sync specific skills only
 .\skills.ps1 deploy -Dest C:\path\to\target          # sync to a custom target
 .\skills.ps1 deploy -DryRun                          # preview without writing
 .\skills.ps1 help <command>                          # full options/examples for a command
@@ -50,7 +50,7 @@ Each top-level directory (except `.claude/`, `.git/`) is one deployable skill:
 `SKILL.md` frontmatter conventions used across this repo:
 - `description` states *when* to trigger, phrased so Claude's router can match on user intent
   — not just what the skill does
-- `allowed-tools` restricts a skill to the minimum toolset it needs (e.g. `commit` only gets
+- `allowed-tools` restricts a skill to the minimum toolset it needs (e.g. `commit-moji` only gets
   git subcommands; `clean-architecture` is read-only: `Read`, `Grep`)
 - `argument-hint` documents the optional `$ARGUMENTS` a skill accepts
 
@@ -60,7 +60,7 @@ implemented as a script rather than left to freeform generation.
 
 ## Existing skills (for context, not exhaustive detail)
 
-- **commit** — atomic, Gitmoji-tagged commits; hard rules against `git add -A`, `--amend`,
+- **commit-moji** — atomic, Gitmoji-tagged commits; hard rules against `git add -A`, `--amend`,
   `--no-verify`, and mixed-concern commits.
 - **clean-architecture** — read-only knowledge base (34 chapters + glossary/patterns/cheatsheet)
   from Robert C. Martin's *Clean Architecture*.
