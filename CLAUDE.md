@@ -89,5 +89,13 @@ implemented as a script rather than left to freeform generation.
   it (the plan becomes the single source of truth). `_index.md` is always generated,
   never hand-edited.
 
+- **rest-microservice** — conventions for scaffolding/extending Python REST microservices
+  (FastAPI, Pydantic v2, `uv`, optional pywire DI). Two workflows (new service via a
+  tracer-bullet `/health` slice; extend existing as a vertical slice); per-topic docs under
+  `resources/`.
+- **llm-agents** — conventions for Python code that calls an LLM: every call goes through a
+  typed `BaseAgent[T_In, T_Out, T_Config]` with YAML prompts; minimal (plain client) and full
+  (`pydantic_ai`) weights. Pairs with `rest-microservice`.
+
 When modifying a skill's `SKILL.md`, keep the frontmatter `description` accurate — that field
 is what determines whether Claude reaches for the skill in an unrelated conversation.

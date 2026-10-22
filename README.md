@@ -49,6 +49,35 @@ Also passively flags oversized files and duplicated rules during normal work.
 
 ---
 
+### `rest-microservice`
+
+Guide for structuring, creating, and updating Python REST microservices.
+Trigger: `/rest-microservice [topic]`
+
+FastAPI + Pydantic v2 + `uv`, with pywire for dependency injection when the
+project adopts it. Two workflows — scaffolding a new service (project-wide
+choices first, then a tracer-bullet `/health` slice through every tier) and
+extending an existing one (read its conventions first, then add a feature
+as a vertical slice). Per-topic resources cover layout, repositories,
+services, DTOs and mappers, routers, config, logging, exceptions, and
+testing.
+
+---
+
+### `llm-agents`
+
+Conventions for Python code that calls an LLM.
+Trigger: `/llm-agents [topic]`
+
+Every LLM call goes through a typed `BaseAgent[T_In, T_Out, T_Config]` with
+its prompts in a per-agent YAML file and its own `AgentConfig` subclass. Two
+weights: a minimal one over a plain client, and a full `pydantic_ai` one
+for tool calls, multi-turn state, and retrying validators. Also covers
+provider wiring, prompt templating, external content, and call tracking.
+Pairs with `rest-microservice` when the agent lives inside a service.
+
+---
+
 ## `skills.ps1`
 
 A PowerShell 7 CLI for managing skill deployments.
