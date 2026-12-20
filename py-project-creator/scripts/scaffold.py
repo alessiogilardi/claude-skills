@@ -1,3 +1,6 @@
+# /// script
+# requires-python = ">=3.11"
+# ///
 """Create an empty, fully tooled Python project. Standard library only."""
 
 from __future__ import annotations
@@ -41,7 +44,8 @@ def _inside_git_work_tree(path: Path) -> bool:
 
 def destination(cwd: Path, name: str, chosen: Path | None) -> Path:
     """Where the project goes: the folder itself if empty, else a subfolder named after it."""
-    base = chosen if chosen is not None else cwd
+    # Resolved, so that a relative folder is checked against the repositories above it too.
+    base = (chosen if chosen is not None else cwd).resolve()
     if not base.is_dir():
         raise ScaffoldError(f"the folder {base} does not exist")
     if _is_empty(base):
@@ -161,12 +165,19 @@ def main(argv: list[str] | None = None) -> int:
         project = Project(
             args.name, args.description, args.python, args.author_name, args.author_email
         )
+        for label, value in [
+            ("description", project.description),
+            ("author name", project.author_name),
+            ("author email", project.author_email),
+        ]:
+            if not value.strip():
+                raise ScaffoldError(f"the {label} is empty")
         package_name(project.name)
         dest = destination(Path.cwd(), project.name, args.dir)
         dest.mkdir(exist_ok=True)
         render(project, dest)
         initialise(project, dest)
-    except ScaffoldError as error:
+    except (ScaffoldError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     print(dest)

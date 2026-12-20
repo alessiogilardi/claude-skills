@@ -17,8 +17,3 @@ updates:
     commit-message:
       prefix: "📦"
       prefix-development: "🔧"
-    groups:
-      runtime:
-        dependency-type: production
-      development:
-        dependency-type: development

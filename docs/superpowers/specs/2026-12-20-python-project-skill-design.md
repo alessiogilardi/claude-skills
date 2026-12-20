@@ -67,8 +67,9 @@ tiene `example.env`), log, `.superpowers/`, JetBrains, VS Code, macOS, Windows, 
   `uv.lock` aggiornato nel commit di release, tag, GitHub Release con il wheel sempre allegato.
   Sotto 1.0.0 una breaking change alza la minor.
 - Actions pinnate a SHA.
-- Dependabot mensile e raggruppato: Actions (`🔧`), dipendenze runtime (`📦`, patch release),
-  dipendenze di sviluppo (`🔧`, nessuna release).
+- Dependabot mensile: Actions (`🔧`), dipendenze runtime (`📦`, patch release), dipendenze di
+  sviluppo (`🔧`, nessuna release). Una pull request per aggiornamento: i gruppi per
+  `dependency-type` non sono documentati per `uv`, quindi non sono usati.
 
 ## Manutenzione
 Le versioni scritte nel template si aggiornano solo su richiesta, tramite la skill.

@@ -1,4 +1,5 @@
 import subprocess
+from pathlib import Path
 
 import pytest
 from scaffold import ScaffoldError, destination, package_name
@@ -99,3 +100,56 @@ def test_hook_and_parser_accept_the_same_emoji(rendered):
     hooks = (rendered / ".pre-commit-config.yaml").read_text(encoding="utf-8")
     assert "🔀" in options["allowed_tags"]
     assert all(tag in hooks for tag in options["allowed_tags"])
+
+
+# --- Final review fixes ----------------------------------------------------------------------
+
+from scaffold import main  # noqa: E402
+
+
+def test_relative_chosen_folder_inside_a_repo_is_refused(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    (repo / "sub" / "x").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    monkeypatch.chdir(repo / "sub")
+    with pytest.raises(ScaffoldError):
+        destination(Path.cwd(), "zed", Path("x"))
+
+
+def test_dependabot_only_uses_what_the_docs_support_for_uv(rendered):
+    text = (rendered / ".github/dependabot.yml").read_text(encoding="utf-8")
+    assert "prefix-development" in text
+    assert "dependency-type" not in text  # documented for other ecosystems, not for uv
+
+
+def test_script_declares_its_python(tmp_path):
+    first_lines = Path(__file__).resolve().parent.parent.joinpath("scripts/scaffold.py")
+    assert "# requires-python" in first_lines.read_text(encoding="utf-8").split('"""')[0]
+
+
+@pytest.mark.parametrize("empty", ["--author-name", "--author-email", "--description"])
+def test_empty_inputs_fail_before_anything_is_written(tmp_path, monkeypatch, capsys, empty):
+    monkeypatch.chdir(tmp_path)
+    args = {
+        "--name": "my-tool", "--description": "d", "--author-name": "A",
+        "--author-email": "a@b.c", "--python": "3.12",
+    }  # fmt: skip
+    args[empty] = " "
+    argv = [item for pair in args.items() for item in pair]
+    assert main(argv) == 1
+    assert "empty" in capsys.readouterr().err
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_unwritable_folder_is_a_clean_error(tmp_path, monkeypatch, capsys):
+    folder = tmp_path / "ro"
+    folder.mkdir()
+    folder.chmod(0o500)
+    monkeypatch.chdir(tmp_path)
+    try:
+        code = main(["--name", "my-tool", "--description", "d", "--author-name", "A",
+                     "--author-email", "a@b.c", "--python", "3.12", "--dir", str(folder)])  # fmt: skip
+    finally:
+        folder.chmod(0o700)
+    assert code == 1
+    assert "error:" in capsys.readouterr().err
