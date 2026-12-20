@@ -122,7 +122,7 @@ def test_dependabot_only_uses_what_the_docs_support_for_uv(rendered):
     assert "dependency-type" not in text  # documented for other ecosystems, not for uv
 
 
-def test_script_declares_its_python(tmp_path):
+def test_script_declares_its_python():
     first_lines = Path(__file__).resolve().parent.parent.joinpath("scripts/scaffold.py")
     assert "# requires-python" in first_lines.read_text(encoding="utf-8").split('"""')[0]
 
