@@ -78,6 +78,23 @@ Pairs with `rest-microservice` when the agent lives inside a service.
 
 ---
 
+### `py-project-creator`
+
+Creates a new, empty Python project with the standard tooling.
+Trigger: `/py-project-creator [project-name]`
+
+Asks for name, description and Python version, confirms the author from `git config`, then
+generates a project with uv, ruff, pyright (strict), pytest, prek hooks, GitHub Actions CI and
+automatic releases (python-semantic-release driven by gitmoji), plus Dependabot. No starter
+code. Initialises git on `main`, runs every check, commits and tags `v0.0.0`; it never pushes.
+Its tests create real projects (`uv run --with pytest --with pytest-xdist pytest
+py-project-creator/tests -n 4`) and run in CI on every change.
+
+`skills.ps1` needs `robocopy` (Windows). On macOS install it by hand:
+`cp -R py-project-creator ~/.claude-personal/skills/`.
+
+---
+
 ## `skills.ps1`
 
 A PowerShell 7 CLI for managing skill deployments.

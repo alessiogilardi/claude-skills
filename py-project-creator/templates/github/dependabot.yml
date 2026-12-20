@@ -1,0 +1,19 @@
+# Keeps the GitHub Actions (pinned to a commit SHA, with the version in a comment) and the
+# Python dependencies up to date. The prefix is the gitmoji that decides the next version:
+# runtime dependencies release a patch (📦), the rest does not release anything (🔧).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "🔧"
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "📦"
+      prefix-development: "🔧"

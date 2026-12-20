@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 $SCRIPT_NAME  = Split-Path -Leaf $PSCommandPath
 $REPO_ROOT    = $PSScriptRoot
 $DEFAULT_DEST = Join-Path $env:USERPROFILE '.claude\skills'
-$SKIP_DIRS    = @('.claude', '.git')
+$SKIP_DIRS    = @('.claude', '.git', '.github', 'docs')
 
 # ---------------------------------------------------------------------------
 # Output helpers
