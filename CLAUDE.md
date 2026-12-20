@@ -97,5 +97,11 @@ implemented as a script rather than left to freeform generation.
   typed `BaseAgent[T_In, T_Out, T_Config]` with YAML prompts; minimal (plain client) and full
   (`pydantic_ai`) weights. Pairs with `rest-microservice`.
 
+- **py-project-creator** — creates a new empty Python project (uv, ruff, pyright, pytest, prek,
+  CI, python-semantic-release with gitmoji). `scripts/scaffold.py` (stdlib only) copies
+  `templates/` (dotfiles stored without the dot) and initialises git; its tests in `tests/`
+  create real projects and run in `.github/workflows/py-project-creator.yml`. Design and plan
+  live in `docs/superpowers/` (`docs` and `.github` are in `$SKIP_DIRS` of `skills.ps1`).
+
 When modifying a skill's `SKILL.md`, keep the frontmatter `description` accurate — that field
 is what determines whether Claude reaches for the skill in an unrelated conversation.
