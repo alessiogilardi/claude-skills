@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import keyword
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -109,3 +111,67 @@ def render(project: Project, dest: Path) -> None:
         out = dest / target.format(pkg=package)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
+
+
+PYTHON_PATTERN = re.compile(r"^3\.\d+$")
+
+
+def _run(step: str, command: list[str], dest: Path) -> None:
+    try:
+        result = subprocess.run(command, cwd=dest, capture_output=True, text=True, check=False)
+    except FileNotFoundError as error:
+        raise ScaffoldError(f"step '{step}' needs `{command[0]}`, which is not installed") from error
+    if result.returncode != 0:
+        tail = "\n".join((result.stdout + result.stderr).strip().splitlines()[-15:])
+        raise ScaffoldError(
+            f"step '{step}' failed in {dest}:\n{tail}\n"
+            f"Fix the cause, then delete the generated files in {dest} before trying again."
+        )
+
+
+def initialise(project: Project, dest: Path) -> None:
+    """Lock and install the dependencies, set up git and its hooks, run every check, commit, tag."""
+    identity = ["-c", f"user.name={project.author_name}", "-c", f"user.email={project.author_email}"]
+    steps = [
+        ("uv lock", ["uv", "lock"]),
+        ("uv sync", ["uv", "sync"]),
+        ("git init", ["git", "init", "-q", "-b", "main"]),
+        ("git add", ["git", "add", "-A"]),
+        ("prek install", ["uv", "run", "prek", "install"]),
+        ("checks", ["uv", "run", "prek", "run", "--all-files", "--stage", "pre-push"]),
+        ("git commit", ["git", *identity, "commit", "-q", "-m", "🎉 Initial commit"]),
+        ("git tag", ["git", *identity, "tag", "-a", "v0.0.0", "-m", "v0.0.0"]),
+    ]
+    for step, command in steps:
+        _run(step, command, dest)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--description", required=True)
+    parser.add_argument("--author-name", required=True)
+    parser.add_argument("--author-email", required=True)
+    parser.add_argument("--python", default="3.15")
+    parser.add_argument("--dir", type=Path, help="an existing folder to create the project in")
+    args = parser.parse_args(argv)
+    try:
+        if not PYTHON_PATTERN.fullmatch(args.python):
+            raise ScaffoldError(f"invalid Python version {args.python!r}: use e.g. '3.15'")
+        project = Project(
+            args.name, args.description, args.python, args.author_name, args.author_email
+        )
+        package_name(project.name)
+        dest = destination(Path.cwd(), project.name, args.dir)
+        dest.mkdir(exist_ok=True)
+        render(project, dest)
+        initialise(project, dest)
+    except ScaffoldError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(dest)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
