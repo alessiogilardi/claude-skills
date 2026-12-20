@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import keyword
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 NAME_PATTERN = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
@@ -49,3 +51,61 @@ def destination(cwd: Path, name: str, chosen: Path | None) -> Path:
     if _inside_git_work_tree(target):
         raise ScaffoldError(f"{target} is inside a git repository: choose another folder")
     return target
+
+
+TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+
+# Template (relative to templates/) -> generated path. `{pkg}` is the package name.
+# Dotfiles are stored without the dot: a `.gitignore` here would act on this repo.
+FILES = {
+    "pyproject.toml": "pyproject.toml",
+    "README.md": "README.md",
+    "CLAUDE.md": "CLAUDE.md",
+    "gitignore": ".gitignore",
+    "python-version": ".python-version",
+    "pre-commit-config.yaml": ".pre-commit-config.yaml",
+    "github/workflows/ci.yml": ".github/workflows/ci.yml",
+    "github/workflows/release.yml": ".github/workflows/release.yml",
+    "github/dependabot.yml": ".github/dependabot.yml",
+    "changelog/.sections.md.j2": "templates/.sections.md.j2",
+    "changelog/.release_notes.md.j2": "templates/.release_notes.md.j2",
+    "changelog/CHANGELOG.md.j2": "templates/CHANGELOG.md.j2",
+    "package_init.py": "src/{pkg}/__init__.py",
+    "gitkeep": "tests/.gitkeep",
+}
+
+
+@dataclass(frozen=True)
+class Project:
+    name: str
+    description: str
+    python: str
+    author_name: str
+    author_email: str
+
+
+def _toml(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def render(project: Project, dest: Path) -> None:
+    """Write the project files into `dest`, replacing the placeholders."""
+    package = package_name(project.name)
+    values = {
+        "__NAME__": project.name,
+        "__PACKAGE__": package,
+        "__DESCRIPTION__": project.description,
+        "__PYTHON__": project.python,
+        "__PY_TARGET__": "py" + project.python.replace(".", ""),
+        "__DESCRIPTION_TOML__": _toml(project.description),
+        "__AUTHOR_NAME_TOML__": _toml(project.author_name),
+        "__AUTHOR_EMAIL_TOML__": _toml(project.author_email),
+    }
+    for template, target in FILES.items():
+        text = (TEMPLATES / template).read_text(encoding="utf-8")
+        # Longest keys first: `__DESCRIPTION_TOML__` must not be eaten by `__DESCRIPTION__`.
+        for key in sorted(values, key=len, reverse=True):
+            text = text.replace(key, values[key])
+        out = dest / target.format(pkg=package)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")

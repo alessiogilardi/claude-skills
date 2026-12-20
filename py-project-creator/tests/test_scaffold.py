@@ -42,3 +42,60 @@ def test_never_inside_a_git_work_tree(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     with pytest.raises(ScaffoldError):
         destination(tmp_path, "my-tool", None)
+
+
+# --- Task 2: templates and rendering ---------------------------------------------------------
+
+import re  # noqa: E402
+import tomllib  # noqa: E402
+
+from scaffold import Project, render  # noqa: E402
+
+
+@pytest.fixture
+def rendered(tmp_path):
+    project = Project(
+        name="my-tool",
+        description='Say "ciao" \\ però',
+        python="3.15",
+        author_name="Zoë O'Brien",
+        author_email="zoe@example.com",
+    )
+    render(project, tmp_path)
+    return tmp_path
+
+
+def test_files(rendered):
+    for path in [
+        "pyproject.toml", ".gitignore", ".python-version", "README.md", "CLAUDE.md",
+        ".pre-commit-config.yaml", ".github/dependabot.yml",
+        ".github/workflows/ci.yml", ".github/workflows/release.yml",
+        "templates/CHANGELOG.md.j2", "templates/.sections.md.j2",
+        "templates/.release_notes.md.j2", "src/my_tool/__init__.py", "tests/.gitkeep",
+    ]:
+        assert (rendered / path).is_file(), path
+    assert (rendered / "src/my_tool/__init__.py").read_text() == ""
+
+
+def test_toml_survives_special_characters(rendered):
+    data = tomllib.loads((rendered / "pyproject.toml").read_text(encoding="utf-8"))
+    assert data["project"]["description"] == 'Say "ciao" \\ però'
+    assert data["project"]["authors"][0] == {"name": "Zoë O'Brien", "email": "zoe@example.com"}
+    assert data["project"]["requires-python"] == ">=3.15"
+    assert data["project"]["version"] == "0.0.0"
+    assert data["project"]["dependencies"] == []
+
+
+def test_no_placeholder_left(rendered):
+    for path in rendered.rglob("*"):
+        if path.is_file():
+            assert not re.search(r"__[A-Z_]+__", path.read_text(encoding="utf-8")), path
+
+
+def test_hook_and_parser_accept_the_same_emoji(rendered):
+    options = tomllib.loads((rendered / "pyproject.toml").read_text(encoding="utf-8"))[
+        "tool"
+    ]["semantic_release"]["commit_parser_options"]
+    hooks = (rendered / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    assert "🔀" in options["allowed_tags"]
+    assert all(tag in hooks for tag in options["allowed_tags"])
